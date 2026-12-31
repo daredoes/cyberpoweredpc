@@ -1,0 +1,6 @@
+{
+  "identifier": "default",
+  "description": "Local UI window only. The store window loads a remote site and gets no permissions.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

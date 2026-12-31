@@ -129,3 +129,5 @@ dmypy.json
 .pyre/
 
 results-path.txt
+# Tauri
+src-tauri/gen/

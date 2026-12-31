@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Cyber-Powered PC</title>
+<style>
+  :root { color-scheme: light dark; --series: #2a78d6; }
+  @media (prefers-color-scheme: dark) { :root { --series: #3987e5; } }
+  svg { display: block; width: 100%; height: 200px; }
+  svg text { fill: currentColor; font-size: 12px; opacity: .75; }
+  svg .end { font-weight: 600; opacity: 1; }
+  .grid { stroke: #8884; }
+  .cross { stroke: #888; }
+  .series { fill: none; stroke: var(--series); stroke-width: 2; stroke-linejoin: round; }
+  circle { fill: var(--series); stroke: Canvas; stroke-width: 2; }
+  .bar { display: block; height: 6px; border-radius: 0 4px 4px 0; background: var(--series); }
+  #tip { min-height: 1.2em; margin: 4px 0; }
+  body { font: 14px system-ui, sans-serif; margin: 20px; }
+  button { margin-right: 6px; }
+  table { border-collapse: collapse; width: 100%; }
+  #card { position: fixed; z-index: 1; max-width: 340px; padding: 8px 12px; background: Canvas; border: 1px solid #888; border-radius: 6px; }
+  #card input { width: 90px; }
+  .scroll { overflow: auto; max-height: 70vh; }
+  th { position: sticky; top: 0; background: Canvas; text-align: left; vertical-align: top; padding-right: 8px; }
+  th select { display: block; width: 100%; max-width: 180px; }
+  td:first-child { min-width: 90px; white-space: nowrap; }
+  td { min-width: 130px; max-width: 220px; vertical-align: top; }
+  td { border-top: 1px solid #8886; padding: 4px 8px 4px 0; vertical-align: top; }
+</style>
+<p>
+  <button id="create">Create build</button>
+  <button id="find">Check prices now</button>
+  <button id="export">Export history (CSV)</button>
+  <button id="clear">Recheck skipped PCs</button>
+  <label><input type="checkbox" id="autostart"> Start at login</label>
+</p>
+<p id="status" role="status"></p>
+<p id="best"></p>
+<p id="last"></p>
+<figure style="margin: 0">
+  <figcaption>Cheapest price at each check</figcaption>
+  <svg id="trend" role="img" aria-label="Cheapest price at each check"></svg>
+  <p id="tip"></p>
+</figure>
+<p>
+  <label>Price at each check <select id="check"></select></label>
+  <input id="search" type="search" placeholder="Search PCs and parts" aria-label="Search PCs and parts">
+  <span id="count"></span>
+</p>
+<details open><summary>Same in every PC</summary><ul id="common"></ul></details>
+<div class="scroll">
+  <table><thead><tr id="head"></tr></thead><tbody id="results"></tbody></table>
+</div>
+<details><summary>Saved build</summary><ul id="build"></ul></details>
+<div id="card" hidden></div>
+<script src="chart.js"></script>
+<script src="table.js"></script>
+<script src="main.js"></script>
+</html>
